@@ -2,7 +2,7 @@
 //
 // The catalogs live in core because the wording is not the renderer's alone:
 // the desktop main process posts notifications and builds the tray menu with no
-// window open, and the extension's service worker posts toasts between wakes.
+// window open.
 // Each host runs its own instance over these same catalogs, so one alert is
 // worded identically wherever it reaches the user.
 
@@ -27,8 +27,8 @@ export const resources = {
 export type TranslationKey = ParseKeys;
 
 /**
- * An instance for a host with no React tree: the desktop main process and the
- * extension worker. Initialised synchronously — the catalogs are inline, so no
+ * An instance for a host with no React tree: the desktop main process.
+ * Initialised synchronously — the catalogs are inline, so no
  * load is pending — and `t` is usable on return.
  */
 export function createI18n(lng: SupportedLocale): i18n {

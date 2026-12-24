@@ -2,7 +2,7 @@
 // dish or the router. Kept in their own tab so the two device tabs stay a mirror
 // of the official app and app preferences don't masquerade as dish config.
 //
-// The toolbar choice is universal (web, extension, desktop); the throughput
+// The toolbar choice is universal (web, desktop); the throughput
 // readout is a desktop feature — the macOS menu bar or the Windows taskbar — so
 // that row appears only where the desktop host actually exposes it. Presence of
 // the method is the whole gate; the host's `platform` only words the copy.
@@ -40,13 +40,12 @@ import {
   type TimeFormat,
 } from "../../lib/timeFormat";
 import type { TranslationKey } from "@core/i18n/resources";
-import { badgeModeHost, DEFAULT_BADGE_MODE, type BadgeMode } from "../../lib/badgeMode";
 import { displayName, isClientDevice } from "../network/networkFormat";
 import type { WifiClientJson } from "@core/dishClient";
 
 /** The desktop host's throughput-readout bridge, exposed only in the macOS and
  *  Windows desktop apps (the preload gates it on those platforms). Null everywhere
- *  else — a browser tab, the extension, Linux — which is what keeps the row from
+ *  else — a browser tab, Linux — which is what keeps the row from
  *  rendering there. A dev run shows it too: the toggle and the window-open readout
  *  work, and only the window-closed feed is dark, since the recorder that drives it
  *  runs solely in the packaged app. */
@@ -307,58 +306,6 @@ function SelfDeviceRow({ clients }: { clients: WifiClientJson[] }) {
   );
 }
 
-/** What the extension's toolbar badge counts. Absent on every other host, which
- *  is what keeps the row out of the desktop app and a plain browser tab. */
-function BadgeModeRow() {
-  const { t } = useTranslation();
-  const host = badgeModeHost();
-  const [mode, setMode] = useState<BadgeMode>(DEFAULT_BADGE_MODE);
-
-  useEffect(() => {
-    if (!host) return;
-    let active = true;
-    void host.read().then((stored) => {
-      if (active) setMode(stored);
-    });
-    return () => {
-      active = false;
-    };
-  }, [host]);
-
-  if (!host) return null;
-
-  const choose = (value: string) => {
-    const next = value as BadgeMode;
-    setMode(next);
-    void host.write(next);
-  };
-
-  return (
-    <SettingRow
-      title={t("settings.toolbarBadge")}
-      info={t("settings.toolbarBadgeInfo")}
-      caption={t("settings.toolbarBadgeDesc")}
-    >
-      <Select value={mode} onValueChange={choose}>
-        <SelectTrigger className={triggerClass} style={{ width: 158 }}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent className={selectContentClass}>
-          <SelectItem value='all' className={selectItemClass}>
-            {t("settings.badgeAll")}
-          </SelectItem>
-          <SelectItem value='faults' className={selectItemClass}>
-            {t("settings.badgeFaults")}
-          </SelectItem>
-          <SelectItem value='off' className={selectItemClass}>
-            {t("settings.badgeOff")}
-          </SelectItem>
-        </SelectContent>
-      </Select>
-    </SettingRow>
-  );
-}
-
 export function AppSettingsTab({ clients }: { clients: WifiClientJson[] }) {
   const { t } = useTranslation();
   const toolbarStyle = useSyncExternalStore(subscribeToToolbarStyle, readToolbarStyle);
@@ -395,8 +342,6 @@ export function AppSettingsTab({ clients }: { clients: WifiClientJson[] }) {
       </SettingRow>
 
       <SelfDeviceRow clients={clients} />
-
-      <BadgeModeRow />
 
       {menuBar && (
         <SettingRow

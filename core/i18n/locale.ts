@@ -1,7 +1,6 @@
 // Which interface languages exist, and how a host's language tags map onto one.
 // Shared by every host that holds a catalog: the renderer reads navigator, the
-// desktop main process reads Electron's app locale, the extension worker reads
-// the browser's UI language. One rule, so they all land on the same answer.
+// desktop main process reads Electron's app locale. One rule, so they both land on the same answer.
 
 export type SupportedLocale = "en" | "es" | "fr" | "de" | "pt";
 

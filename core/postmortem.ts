@@ -7,8 +7,8 @@
 // thermal episode touching it. Nothing here asks a device anything: every
 // figure comes from recordings the host already holds.
 //
-// Pure and IO-free so the desktop recorder and the extension's worker produce
-// the same report from the same inputs, and the dashboard can match a report
+// Pure and IO-free so the same inputs always produce the same report, and the
+// dashboard can match a report
 // to the event row that owns it with the same rule in every host.
 
 import {

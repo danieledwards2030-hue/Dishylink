@@ -9,10 +9,7 @@
 //   • Host choice — the roster entry the user named as theirs      (clientId only)
 //   • Electron    — a preload bridge exposes os.networkInterfaces()    (ip + mac)
 //   • Web         — the historian echoes the caller's IP at /api/whoami (ip only)
-// A browser extension has no route to its own LAN address — chrome.system.network
-// is packaged-app-only, and WebRTC returns mDNS-masked .local candidates that
-// match no client — so it binds the host choice and has nothing else to fall back
-// on. Unresolved on any host means no "This device" row and no pause control.
+// Unresolved on any host means no "This device" row and no pause control.
 
 import { apiRequest } from "./apiHost";
 import { selfDeviceHost } from "./selfDeviceHost";

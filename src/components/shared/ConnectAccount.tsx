@@ -19,8 +19,7 @@ const cardClass =
 
 export function ConnectAccount({ onConnected }: { onConnected: () => void }) {
   // Ask the host what it can do, not which host it is: the desktop app signs in
-  // through its main process, the extension will through its background worker,
-  // and the browser answers undefined because it genuinely cannot.
+  // through its main process, and the browser answers undefined because it genuinely cannot.
   const signIn = cloudSignIn();
   return signIn ? (
     <SignInConnect signIn={signIn} onConnected={onConnected} />

@@ -23,14 +23,14 @@ import { SUPPORT_LINKS } from "./supportLinks";
 
 type IconComponent = React.ComponentType<React.ComponentProps<"svg"> & { size?: number }>;
 
-// Injected at build time from package.json — see vite.config.ts and
-// wxt.config.ts's `define`. Bumping package.json's version is the only edit a
+// Injected at build time from package.json — see vite.config.ts's
+// `define`. Bumping package.json's version is the only edit a
 // release needs; nothing here goes stale.
 const APP_VERSION = __APP_VERSION__;
 
 // Electron's renderer is sandboxed with no shell access, so it has to cross
-// the preload bridge to main, which owns `shell.openExternal`. The web dev
-// harness and the extension's pages are already a browser tab, so
+// the preload bridge to main, which owns `shell.openExternal`. The web
+// dashboard is already a browser tab, so
 // `window.open` is the whole job there.
 function openExternal(url: string): void {
   if (window.dishlink?.openExternal) {
@@ -198,7 +198,7 @@ const SECTIONS: { label: TranslationKey; badge?: TranslationKey; items: MenuEntr
   },
 ];
 
-/** Absent in the browser and extension builds, where there is no packaged build
+/** Absent in the browser build, where there is no packaged build
  *  to check a GitHub release against — window.dishlink.updateState is desktop-only. */
 function useUpdateAvailable(): string | null {
   const [version, setVersion] = useState<string | null>(null);

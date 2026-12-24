@@ -3,7 +3,7 @@
 // while their request payloads are prepared by the trusted host from LAN state.
 //
 // The UI only ever talks to /cloud/* (served by the host's cloud binding — the
-// Vite dev proxy, Electron main, the extension background worker later). It
+// Vite dev proxy, Electron main). It
 // never touches starlink.com directly, and it never picks a host: cloudHost.ts
 // decides how a /cloud/* call is carried. Transport is deliberately separate
 // from the historian: this needs internet + the account session, nothing about

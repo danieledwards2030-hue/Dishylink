@@ -1,4 +1,4 @@
-/* Dishylink — Starlink companion desktop app & browser extension design language. Theme tokens, the base reset, and
+/* Dishylink — Starlink companion desktop app design language. Theme tokens, the base reset, and
    the handful of rules that have no Tailwind utility: keyframes, scrollbar
    pseudo-elements, and positional selectors. Everything else is utilities in
    the components. */
@@ -56,9 +56,8 @@
   --radius-xl: 16px;
 }
 
-/* Dark on :root so a surface that paints before any script runs comes up dark —
-   the extension dashboard cannot set data-theme first, as MV3 forbids inline
-   script. [data-theme="dark"] shares the block so an inner wrapper can pin dark
+/* Dark on :root so a surface that paints before any script runs comes up dark.
+   [data-theme="dark"] shares the block so an inner wrapper can pin dark
    inside a light page. */
 :root,
 [data-theme="dark"] {
@@ -374,13 +373,4 @@ body {
 :root[data-host="electron"] [data-slot="dialog-overlay"],
 :root[data-host="electron"] [data-slot="dialog-content"] {
   -webkit-app-region: no-drag;
-}
-
-/* ---------- extension popup window ---------- */
-
-/* The popup window has no OS-level resize floor, unlike the desktop app's
-   BrowserWindow minWidth. */
-:root[data-host="extension"] #root {
-  min-width: 700px;
-  overflow-x: auto;
 }

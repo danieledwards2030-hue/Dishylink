@@ -21,7 +21,7 @@ describe("matchesSelf", () => {
     ).toBe(true);
   });
 
-  it("matches on IPv4 (whoami / extension path)", () => {
+  it("matches on IPv4 (whoami path)", () => {
     expect(matchesSelf({ ipAddress: "192.168.1.45" }, self({ ips: ["192.168.1.45"] }))).toBe(true);
   });
 
@@ -53,7 +53,7 @@ describe("matchesSelf", () => {
     ).toBe(false);
   });
 
-  it("matches on a named clientId (extension path)", () => {
+  it("matches on a named clientId (host-choice path)", () => {
     expect(matchesSelf({ clientId: 12 }, self({ clientId: 12 }))).toBe(true);
   });
 
@@ -79,7 +79,7 @@ describe("matchesSelf", () => {
 });
 
 describe("selfIdentified", () => {
-  it("counts a named clientId, so the extension can pause once it is set", () => {
+  it("counts a named clientId, so a host that asks can pause once it is set", () => {
     expect(selfIdentified(self({ clientId: 12 }))).toBe(true);
     expect(selfIdentified(self({ ips: ["192.168.1.45"] }))).toBe(true);
     expect(selfIdentified(self({ macs: ["5a:c9:44:55:f3:e9"] }))).toBe(true);

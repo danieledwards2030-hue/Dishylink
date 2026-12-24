@@ -7,8 +7,7 @@
 // wording and the repeat rule live here rather than beside each transport.
 //
 // What stays with each host is only the transport itself: macOS notifications
-// from the Electron main process, chrome.notifications from the extension's
-// background worker, the web Notification API in a tab.
+// from the Electron main process, the web Notification API in a tab.
 
 import type { TFunction } from "i18next";
 import type { AlertSeverity } from "./alertDefinitions";

@@ -6,8 +6,8 @@
 // notifications — should only have to know that a notification was requested.
 //
 // Where the state lives differs, and that is what shapes this file. A host with
-// its own always-on process owns it: the desktop main process and the extension's
-// background worker each announce alerts with no window open, so a preference
+// its own always-on process owns it: the desktop main process
+// announces alerts with no window open, so a preference
 // this window kept to itself would be unreadable exactly when it mattered. This
 // module holds what such a host last reported and is told when that changes; the
 // controls read it synchronously and re-render on the change. A plain browser tab
@@ -51,23 +51,7 @@ interface NotificationHost {
   onNotificationState(listener: (state: NotificationState) => void): () => void;
 }
 
-// A host registered by its own entry point, for hosts that don't inject a global
-// the way the desktop preload injects window.dishlink. The extension's dashboard
-// registers one that bridges to its background worker — the always-on announcer
-// that is its counterpart to the desktop main process.
-let registeredHost: NotificationHost | null = null;
-
-/** Declared once by a host whose own always-on process posts OS notifications and
- *  owns the notification state — the desktop main process, or the extension's
- *  background worker via a bridge. Makes hostAnnouncesAlerts() true: a backgrounded
- *  window leaves the away-notification to that process, and a window in front
- *  sounds its own chime. */
-export function setNotificationHost(host: NotificationHost): void {
-  registeredHost = host;
-}
-
 function notificationHost(): NotificationHost | null {
-  if (registeredHost !== null) return registeredHost;
   const host = (window as { dishlink?: Partial<NotificationHost> }).dishlink;
   return typeof host?.notify === "function" ? (host as NotificationHost) : null;
 }
@@ -152,8 +136,8 @@ export async function bindNotifications(): Promise<void> {
 }
 
 /**
- * Whether a host with its own always-on process — the desktop main process, or
- * the extension's background worker — is the one that posts OS notifications.
+ * Whether a host with its own always-on process — the desktop main process —
+ * is the one that posts OS notifications.
  *
  * It governs only the OS notification, and only for a backgrounded window:
  * announceAlert sounds the in-app chime itself when its window is in front, and
@@ -269,7 +253,7 @@ export function windowIsForeground(): boolean {
  * already on screen and the toggle is for notifications that reach past it.
  *
  * Not in front: the OS notification, which the notifications toggle governs. A
- * host with its own always-on process (desktop main, the extension worker) posts
+ * host with its own always-on process (desktop main) posts
  * that itself when its window is away, so the renderer stays out of it; only the
  * plain web tab, which has no such process, posts it here.
  */

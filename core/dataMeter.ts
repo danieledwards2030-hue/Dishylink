@@ -7,12 +7,9 @@
 // in step. Clearing a cycle moves the anchor up to the counter, exactly as a
 // month roll does.
 //
-// Split from the recorders for the reason ClientTotalsCore is: two hosts fold
-// these readings on different schedules — the desktop on its 200 ms client poll,
-// the extension on a 30 s alarm that tears its worker down in between — and two
-// recorders reaching different verdicts about one device is the failure this
-// prevents. Nothing here holds state between calls; a rule carries everything
-// that has to survive, because on one of those hosts nothing else can.
+// Split from the recorder for the reason ClientTotalsCore is: the decisions stay
+// pure and testable. Nothing here holds state between calls; a rule carries
+// everything that has to survive a restart.
 
 import { scheduleActive, scheduleSegment, type Schedule } from "./schedule";
 

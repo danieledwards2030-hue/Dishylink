@@ -42,12 +42,11 @@ npm install
 
 npm run dev             # web dev harness — requires being on the Starlink LAN
 npm run dev:electron    # desktop app (macOS, Windows)
-npm run dev:extension   # browser extension (Chrome, Edge, Firefox)
 ```
 
-The three products are independent: they don't share a runtime, and each polls
-and records on its own. A change to shared code under `src/` affects all three,
-so check the one you didn't intend to touch.
+The desktop app and the web dashboard are independent: they don't share a
+runtime, and each polls and records on its own. A change to shared code under
+`src/` affects both, so check the one you didn't intend to touch.
 
 ## Checks
 
@@ -58,14 +57,12 @@ npm run typecheck            # tsc -b
 npm run lint                 # eslint, warnings fail the build
 npm test                     # vitest
 npm run format               # prettier, fixes the tree in place
-npm run typecheck:extension  # extension-specific types
 ```
 
 Formatting is only enforced on files a change touches, so you won't be asked to
 reformat code you didn't write.
 
-Tests run in Node except for a few extension files that need real IndexedDB;
-those run in headless Chromium via Playwright. `npx playwright install chromium`
+Tests run in Node except for the component tests, which run in headless Chromium via Playwright. `npx playwright install chromium`
 once if you haven't got it.
 
 ## Adding or updating a translation
@@ -113,7 +110,7 @@ npm version minor        # bumps package.json, commits, and tags
 git push --follow-tags
 ```
 
-Pushing a `v*` tag builds macOS, Windows and the extension archives, and creates
+Pushing a `v*` tag builds macOS and Windows, and creates
 a **draft** release. Nothing reaches users until the draft is published on
 GitHub — installed apps ignore drafts, so that click is the actual rollout.
 

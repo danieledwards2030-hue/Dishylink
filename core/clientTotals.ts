@@ -34,9 +34,9 @@
 // an outage. A recorder seeds the opening value once from the per-minute history
 // it already holds, so day one is not zero; anything older than that is gone.
 //
-// Persistence lives in each recorder: the desktop wraps this with an fs snapshot,
-// the extension with IndexedDB. loadSnapshot / toSnapshot are the bridge — the
-// whole internal state serializes, so a torn-down worker resumes exactly.
+// Persistence lives in the recorder, which wraps this with an fs snapshot.
+// loadSnapshot / toSnapshot are the bridge — the whole internal state serializes,
+// so a restarted recorder resumes exactly.
 
 /** A month that has finished, as `year * 12 + month` (local) and its usage. */
 export interface MonthTotal {

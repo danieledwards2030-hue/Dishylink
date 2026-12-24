@@ -3,12 +3,11 @@
 [![Downloads](https://img.shields.io/github/downloads/DaveyHert/dishylink/total.svg)](https://github.com/DaveyHert/dishylink/releases)
 [![macOS](https://img.shields.io/badge/macOS-12.0+-black.svg)](https://github.com/DaveyHert/dishylink/releases/latest)
 [![Windows](https://img.shields.io/badge/Windows-10+-0078D4.svg)](https://github.com/DaveyHert/dishylink/releases/latest)
-[![Browsers](https://img.shields.io/badge/Chrome%20%7C%20Edge%20%7C%20Firefox-extension-FF6F00.svg)](#browser-extension-chrome-edge-firefox)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![X](https://img.shields.io/badge/X-%23000000.svg?style=flat&logo=X&logoColor=white)](https://x.com/daveyhert)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-%23FFDD00.svg?style=flat&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/daveyhert)
 
-An open-source Starlink desktop app for macOS, Windows and browsers to monitor
+An open-source Starlink desktop app for macOS and Windows to monitor
 the performance and health of your Starlink.
 
 <picture>
@@ -26,16 +25,13 @@ only to Starlink.
 
 ## <img src="docs/platforms/download.svg" alt="" width="22" height="22" align="top"> Download
 
-| Platform                                                                                     | Format    | Architecture           |                                                                                                                                                          |
-| :------------------------------------------------------------------------------------------- | :-------- | :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| <img src="docs/platforms/apple.svg" alt="" width="16" align="top"> **macOS** 12+             | `DMG`     | `arm64`: Apple silicon |                                       [<img src="docs/platforms/download.svg" alt="Download" width="16">][latest]                                        |
-| <img src="docs/platforms/apple.svg" alt="" width="16" align="top"> **macOS** 12+             | `DMG`     | `x64`: Intel           |                                       [<img src="docs/platforms/download.svg" alt="Download" width="16">][latest]                                        |
-| <img src="docs/platforms/windows.svg" alt="" width="16" align="top"> **Windows** 10+         | `EXE`     | Universal              |                                       [<img src="docs/platforms/download.svg" alt="Download" width="16">][latest]                                        |
-| <img src="docs/platforms/windows.svg" alt="" width="16" align="top"> **Windows** 10+         | `EXE`     | `x64`                  |                                       [<img src="docs/platforms/download.svg" alt="Download" width="16">][latest]                                        |
-| <img src="docs/platforms/windows.svg" alt="" width="16" align="top"> **Windows** 10+         | `EXE`     | `arm64`                |                                       [<img src="docs/platforms/download.svg" alt="Download" width="16">][latest]                                        |
-| <img src="landing/public/browsers/chrome.svg" alt="" width="16" align="top"> **Chrome** 144+ | Extension | Any                    | [<img src="docs/platforms/download.svg" alt="Download" width="16">](https://chromewebstore.google.com/detail/dishylink/pljgamnkfokhbchiiommnblkjffffnna) |
-| <img src="landing/public/browsers/edge.svg" alt="" width="16" align="top"> **Edge**          | Extension | Any                    | [<img src="docs/platforms/download.svg" alt="Download" width="16">](https://microsoftedge.microsoft.com/addons/detail/pknccegejhlgmeiojalenedmkbcaimdo)  |
-| <img src="landing/public/browsers/firefox.svg" alt="" width="16" align="top"> **Firefox**    | Extension | Any                    |                     [<img src="docs/platforms/download.svg" alt="Download" width="16">](https://addons.mozilla.org/addon/dishylink/)                     |
+| Platform                                                                             | Format | Architecture           |                                                                             |
+| :----------------------------------------------------------------------------------- | :----- | :--------------------- | :-------------------------------------------------------------------------: |
+| <img src="docs/platforms/apple.svg" alt="" width="16" align="top"> **macOS** 12+     | `DMG`  | `arm64`: Apple silicon | [<img src="docs/platforms/download.svg" alt="Download" width="16">][latest] |
+| <img src="docs/platforms/apple.svg" alt="" width="16" align="top"> **macOS** 12+     | `DMG`  | `x64`: Intel           | [<img src="docs/platforms/download.svg" alt="Download" width="16">][latest] |
+| <img src="docs/platforms/windows.svg" alt="" width="16" align="top"> **Windows** 10+ | `EXE`  | Universal              | [<img src="docs/platforms/download.svg" alt="Download" width="16">][latest] |
+| <img src="docs/platforms/windows.svg" alt="" width="16" align="top"> **Windows** 10+ | `EXE`  | `x64`                  | [<img src="docs/platforms/download.svg" alt="Download" width="16">][latest] |
+| <img src="docs/platforms/windows.svg" alt="" width="16" align="top"> **Windows** 10+ | `EXE`  | `arm64`                | [<img src="docs/platforms/download.svg" alt="Download" width="16">][latest] |
 
 [latest]: https://github.com/DaveyHert/dishylink/releases/latest
 
@@ -119,16 +115,13 @@ below as requiring an optional Starlink account connection:
 - **Custom DNS**: point the router at your own resolvers.
 - **Bypass mode**: put the router into bridge mode for your own networking gear.
 - **Connected devices**: pause or unpause another device while it is connected.
-  Available in the desktop app, the browser extension and the Docker dashboard,
+  Available in the desktop app and the Docker dashboard,
   this control requires an optional Starlink account sign-in: Dishylink reads the
   router configuration locally, prepares the smallest accepted client update on
   the trusted host, and sends it only to Starlink's authenticated device endpoint.
   The device running Dishylink cannot pause itself, which is what **Your device on
   this network** in app settings pins down. The desktop app also reads the
-  computer's own LAN addresses to recognise itself. A browser extension cannot
-  read the host computer's LAN IP or MAC address, so there the device you pick in
-  app settings is the only identity it has, and it refuses to pause anything
-  until you have picked one.
+  computer's own LAN addresses to recognise itself.
 - **Copy debug data**: diagnostics + status + config as JSON, for bug reports.
 
 Content filtering is deliberately _not_ exposed: a bad write there can take the
@@ -150,10 +143,10 @@ Meter any device on your network and pause it automatically when it goes over.
 - Rules use the same account-connected pausing described above, including the
   protection that stops Dishylink pausing the device it is running on.
 
-## Three ways to run it in dev
+## Running it in dev
 
-Dishylink ships as three independent products from one codebase. To run any of
-them from source:
+Dishylink ships as a desktop app and a Docker-hosted web dashboard from one
+codebase. To run either from source:
 
 ```bash
 npm install
@@ -161,13 +154,12 @@ npm install
 npm run dev              # web harness on localhost:5173
 npm run dev:electron     # desktop app on Mac and Linux
 npm run dev:electron:win # desktop app on Windows
-npm run dev:extension    # browser extension, loaded unpacked from .output/ (WXT)
 ```
 
 Windows needs `dev:electron:win` rather than `dev:electron`: it sets the
 environment variable through `cross-env`, since the inline form doesn't work from a Windows shell.
 
-All three read the real hardware, so you have to be on the Starlink LAN for
+Both read the real hardware, so you have to be on the Starlink LAN for
 anything to appear. Tests and typechecks run anywhere.
 
 They don't talk to each other or share a runtime: each independently polls the
@@ -176,9 +168,6 @@ dish/router and records its own history. Packaging:
 ```bash
 npm run pack:mac        # Mac build, ad-hoc signed (no Developer ID)
 npm run pack:win        # Windows build
-npm run build:extension # Chromium extension bundle
-npm run build:extension:firefox
-npm run build:extension:edge
 docker compose up --build   # browser dashboard + recorder, this machine only
 ```
 
@@ -238,23 +227,6 @@ A fresh desktop build opens with no history by design: it fills up as it runs.
   so a flapping link can't spam.
 - Auto-updates, and remembers its window position across runs and displays.
 
-### Browser extension (Chrome, Edge, Firefox)
-
-Install it from the
-[Chrome Web Store](https://chromewebstore.google.com/detail/dishylink/pljgamnkfokhbchiiommnblkjffffnna),
-[Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/pknccegejhlgmeiojalenedmkbcaimdo)
-or [Firefox Add-ons](https://addons.mozilla.org/addon/dishylink/).
-
-- The toolbar icon opens the dashboard as a chromeless window (default) or an
-  ordinary tab — never a cramped toolbar popup.
-- **Toolbar badge** — the number of alerts firing right now, tinted by the worst
-  one's severity, so it reads the same outside the app as the bell does inside.
-- **Recording** — its own history store in IndexedDB, filled by a 30s
-  `chrome.alarms` tick that survives service-worker teardown, with honest
-  coverage gaps for stretches when the browser was closed.
-- Chrome 144+ — below that a Local Network Access bug makes the worker silently
-  collect nothing.
-
 Dev workflow:
 
 ```bash
@@ -281,7 +253,7 @@ a matching API on its own LAN address:
 | 9201 | **grpc-web** (HTTP/1.1) | what this app uses from the browser |
 
 Two quirks discovered while building (both handled by the Vite proxy in dev,
-and by the host's own transport in Electron/the extension):
+and by the host's own transport in Electron):
 
 1. **CORS allowlist** — port 9201 only answers CORS preflights for the dish's
    own origin, so a third-party web page cannot call it cross-origin.

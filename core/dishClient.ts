@@ -20,28 +20,10 @@ import { FileDescriptorSetSchema } from "@bufbuild/protobuf/wkt";
 import { grpcWebUnaryCall, type GrpcWebCallBytes } from "./grpcWeb";
 
 // Same Device service on both boxes; the schema protoset is identical. The
-// defaults are the dev/Electron same-origin proxy paths; a host that reaches the
-// boxes directly (the extension, whose host permissions allow it) rebinds them.
+// defaults are the dev/Electron same-origin proxy paths; a caller that reaches the
+// boxes directly passes its own handle URL to DishClient.load.
 const DISH_HANDLE_URL = "/dishy/SpaceX.API.Device.Device/Handle";
 const ROUTER_HANDLE_URL = "/router/SpaceX.API.Device.Device/Handle";
-
-interface DishHost {
-  dishHandleUrl?: string;
-  routerHandleUrl?: string;
-  protosetUrl?: string;
-  /** What every client's calls cost on the wire. Set by hosts that reach the LAN
-   *  boxes directly; hosts behind a proxy count at the proxy instead. */
-  onBytes?: (bytes: GrpcWebCallBytes) => void;
-}
-
-let dishHost: DishHost = {};
-
-/** Called once by a host entry point, before the UI renders. Leaving a box's URL
- *  unset keeps its default proxy path — for the extension that path 404s against
- *  its own origin, so an unconfigured box is simply never reached. */
-export function setDishHost(binding: DishHost): void {
-  dishHost = binding;
-}
 
 /** The router's LAN address — the only one it answers on, which is what makes it
  *  collidable with another router's default. lib/routerDiagnosis turns a failure
@@ -534,9 +516,7 @@ export class DishClient {
    * Load the descriptor set dumped from the dish's reflection service.
    *
    * The default handle URLs are the dev/Electron proxy paths; a host that reaches
-   * the dish directly overrides them. The extension does: its service worker has
-   * no proxy, so it passes the absolute `192.168.100.1:9201` grpc-web endpoint,
-   * which its host permissions allow it to fetch cross-origin.
+   * the dish directly, as the recorder does, overrides them.
    */
   static async load(
     target: "dish" | "router" = "dish",
@@ -544,20 +524,15 @@ export class DishClient {
   ): Promise<DishClient> {
     const protosetBytes = options.protosetBytes
       ? options.protosetBytes
-      : new Uint8Array(
-          await (
-            await fetch(options.protosetUrl ?? dishHost.protosetUrl ?? "/dish.protoset")
-          ).arrayBuffer(),
-        );
+      : new Uint8Array(await (await fetch(options.protosetUrl ?? "/dish.protoset")).arrayBuffer());
     const fileDescriptorSet = fromBinary(FileDescriptorSetSchema, protosetBytes);
     const registry = createFileRegistry(fileDescriptorSet);
     const requestSchema = registry.getMessage("SpaceX.API.Device.Request");
     const responseSchema = registry.getMessage("SpaceX.API.Device.Response");
     if (!requestSchema || !responseSchema)
       throw new Error("Device Request/Response missing from dish.protoset");
-    const hostDefault = target === "dish" ? dishHost.dishHandleUrl : dishHost.routerHandleUrl;
     const handleUrl =
-      options.handleUrl ?? hostDefault ?? (target === "dish" ? DISH_HANDLE_URL : ROUTER_HANDLE_URL);
+      options.handleUrl ?? (target === "dish" ? DISH_HANDLE_URL : ROUTER_HANDLE_URL);
     return new DishClient(handleUrl, requestSchema, responseSchema, registry);
   }
 
@@ -570,7 +545,7 @@ export class DishClient {
       this.handleUrl,
       encodeOneofRequest(fieldNumber, subMessageBytes),
       abortSignal,
-      { onBytes: this.onBytes ?? dishHost.onBytes },
+      { onBytes: this.onBytes },
     );
     const responseMessage = fromBinary(this.responseSchema, responseBytes);
     return toJson(this.responseSchema, responseMessage, {

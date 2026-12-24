@@ -24,7 +24,7 @@ function setDocumentLanguage(language: string): void {
 setDocumentLanguage(readLocale());
 i18n.on("languageChanged", setDocumentLanguage);
 
-// The host process (desktop main, extension worker) words its own notifications
+// The host process (desktop main) words its own notifications
 // and menus, so it is told which language this window settled on — including a
 // detected one that was never stored.
 syncLocaleToHost(readLocale());

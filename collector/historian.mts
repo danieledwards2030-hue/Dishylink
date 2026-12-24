@@ -763,9 +763,7 @@ function meterAlertTransition(
   const group = announcesAsGroup(rule) ? (heldBy ?? deviceGroups.find(rule.groupId!)) : undefined;
   const spec = dataLimitAlertSpec(rule, meterDeviceName(rule.clientKey), {
     advice: rule.autoPause && !enforceable ? CONNECT_ACCOUNT_ADVICE : undefined,
-    // A group down to this one device is just this device, and reads as it. The
-    // same test as the extension's: one announcement worded two ways reads back
-    // from history as two different events.
+    // A group down to this one device is just this device, and reads as it.
     groupName: group && group.memberKeys.length > 1 ? group.name : undefined,
   });
   return { kind: reached ? "fired" : "cleared", source: "system", key: spec.key, atMs, spec };

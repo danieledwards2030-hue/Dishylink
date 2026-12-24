@@ -14,7 +14,7 @@
 // one first.
 //
 // Node-only, so it is injected by the hosts that run on Node rather than
-// imported by the handler: the extension's worker has no sockets to steer.
+// imported by the host-agnostic handler.
 
 import dns from "node:dns/promises";
 import { Agent, fetch as undiciFetch } from "undici";

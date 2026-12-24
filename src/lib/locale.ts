@@ -73,8 +73,8 @@ if (typeof window !== "undefined") {
   });
 }
 
-/** A host process that words its own notifications and menus — desktop main,
- *  the extension worker — and so needs to be told the language this window
+/** A host process that words its own notifications and menus — desktop main —
+ *  and so needs to be told the language this window
  *  settled on. Absent in a plain browser tab, where there is no such process. */
 export interface LocaleHost {
   write: (locale: SupportedLocale) => void;

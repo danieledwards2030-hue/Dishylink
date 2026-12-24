@@ -1,10 +1,7 @@
 // Per-minute latency aggregates folded from per-second telemetry samples, so a
 // day or week of latency quality can be summarised without keeping every 1 Hz
-// sample (those are trimmed to six hours). Pure and IO-free, so both recorders
-// — the collector and the extension — share one definition of a minute's latency
-// shape; the collector folds a poll's samples before appending to disk, the
-// extension (if it adopts this) folds each drain the same way. Both must agree
-// on what a minute holds or their histories diverge.
+// sample (those are trimmed to six hours). Pure and IO-free: the collector
+// folds a poll's samples before appending to disk.
 //
 // A minute keeps, per source (dish pop-ping and router pop-ping), a 16-bin
 // histogram plus the running sums needed for a mean and a standard deviation.
