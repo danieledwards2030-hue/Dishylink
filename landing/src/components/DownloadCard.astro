@@ -19,12 +19,11 @@ const known = (id: string): id is PlatformId => id in d.platforms;
 const platforms = Astro.props.platforms.map((platform) => ({
   ...platform,
   label: known(platform.id) ? d.platforms[platform.id] : platform.label,
-  choiceLabel: platform.id === "web" ? d.browser : d.architecture,
+  choiceLabel: d.architecture,
   requirement: known(platform.id) ? d.requirements[platform.id] : platform.requirement,
   options: platform.options.map((option) => ({
     ...option,
     label: option.id === "universal" ? d.universal : option.label,
-    fileType: option.fileType === "Store" ? d.store : option.fileType,
   })),
 }));
 const { version } = Astro.props;
@@ -94,9 +93,6 @@ const CTA =
                   aria-pressed={optionIndex === 0 ? "true" : "false"}
                   class={PILL}
                 >
-                  {option.logo && (
-                    <img src={option.logo} alt="" width="16" height="16" class="size-4" />
-                  )}
                   {option.label}
                 </button>
               ))}

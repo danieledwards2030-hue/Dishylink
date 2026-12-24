@@ -2,7 +2,7 @@ import type { Dictionary } from "./en";
 
 export const fr: Dictionary = {
   meta: {
-    homeTitle: "Dishylink — Application de suivi Starlink pour Mac, Windows et navigateur",
+    homeTitle: "Dishylink — Application de suivi Starlink pour Mac et Windows",
     homeDescription:
       "Surveillez en temps réel le débit, la latence, la consommation et les obstructions de votre Starlink, et découvrez exactement ce qui s'est passé pendant une panne. Gratuit et open source.",
     shareAlt:
@@ -74,7 +74,6 @@ export const fr: Dictionary = {
       "Surveillez les performances et l'état de votre Starlink. Télémétrie en direct, carte des obstructions, test de débit, latence, pings réussis, consommation, suivi des satellites, journal des événements et des pannes, alertes et utilisation des données par appareil.",
     mac: "Télécharger pour Mac",
     windows: "Télécharger pour Windows",
-    browser: "Télécharger pour navigateur",
     note: "Gratuit et open source · Sans compte · Rien ne quitte votre machine · Non affilié à SpaceX",
     dashboardAlt:
       "Le tableau de bord de Dishylink : tuiles de téléchargement, d'envoi, de latence, de consommation, de pings réussis et d'obstruction du ciel au-dessus des graphiques en direct de débit, de latence et de consommation, avec le dôme d'obstructions en 3D et un journal des événements et des pannes à côté.",
@@ -225,7 +224,7 @@ export const fr: Dictionary = {
       label: "Notifications système et débit en direct",
       title: "Un débit en direct et des notifications qui fonctionnent application fermée",
       body: [
-        "Activez le débit en direct et les débits de téléchargement et d'envoi s'affichent dans la barre des menus de macOS, ou dans un widget flottant que vous pouvez placer n'importe où sous Windows. Activez les notifications et les alertes arrivent de macOS, de Windows ou de votre navigateur quand l'application est fermée : une quand quelque chose lâche, une autre quand tout rentre dans l'ordre.",
+        "Activez le débit en direct et les débits de téléchargement et d'envoi s'affichent dans la barre des menus de macOS, ou dans un widget flottant que vous pouvez placer n'importe où sous Windows. Activez les notifications et les alertes arrivent de macOS ou de Windows quand l'application est fermée : une quand quelque chose lâche, une autre quand tout rentre dans l'ordre.",
       ],
       bullets: [],
       alts: [
@@ -282,7 +281,6 @@ export const fr: Dictionary = {
   download: {
     platform: "Plateforme",
     architecture: "Architecture du processeur",
-    browser: "Navigateur",
     version: "Version :",
     file: "Fichier :",
     size: "Taille :",
@@ -290,16 +288,13 @@ export const fr: Dictionary = {
     soon: "Bientôt disponible",
     all: "Tous les téléchargements",
     universal: "Universal",
-    store: "Boutique",
     platforms: {
       macos: "macOS",
       windows: "Windows",
-      web: "Navigateur",
     },
     requirements: {
       macos: "macOS 12 ou version ultérieure",
       windows: "Windows 10 ou version ultérieure",
-      web: "Chrome 144+, Edge, Firefox",
     },
   },
 
@@ -368,7 +363,7 @@ export const fr: Dictionary = {
       },
       {
         q: "Sur quelles plateformes Dishylink fonctionne-t-il ?",
-        a: "Une application de bureau native pour macOS et Windows, et une extension de navigateur pour Chrome, Edge et Firefox. C'est l'application de bureau qui enregistre en permanence.",
+        a: "Une application de bureau native pour macOS et Windows, qui enregistre en permanence. Vous pouvez aussi héberger le tableau de bord vous-même avec Docker et l'ouvrir dans un navigateur.",
       },
       {
         q: "Combien coûte Dishylink ?",
@@ -397,7 +392,6 @@ export const fr: Dictionary = {
     topicNames: {
       Windows: "Windows",
       macOS: "macOS",
-      Browser: "Navigateur",
       Docker: "Docker",
       Satellites: "Satellites",
       News: "Actualités",
@@ -413,7 +407,7 @@ export const fr: Dictionary = {
     readArticle: "Lire l'article",
     imageCredit: "Crédit image : {credit}",
     onThisPage: "Sur cette page",
-    pitch: "L'application Starlink gratuite et open source pour Mac, Windows et navigateurs.",
+    pitch: "L'application Starlink gratuite et open source pour Mac et Windows.",
     download: "Télécharger",
     keepReading: "À lire aussi",
     allArticles: "Tous les articles",

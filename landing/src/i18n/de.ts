@@ -2,7 +2,7 @@ import type { Dictionary } from "./en";
 
 export const de: Dictionary = {
   meta: {
-    homeTitle: "Dishylink — Starlink-App zur Überwachung für Mac, Windows und Browser",
+    homeTitle: "Dishylink — Starlink-App zur Überwachung für Mac und Windows",
     homeDescription:
       "Überwachen Sie Geschwindigkeit, Latenz, Leistungsaufnahme und Hindernisse Ihres Starlink in Echtzeit und sehen Sie genau, was bei einem Ausfall passiert ist. Kostenlos und Open Source.",
     shareAlt:
@@ -74,7 +74,6 @@ export const de: Dictionary = {
       "Überwachen Sie Leistung und Zustand Ihres Starlink. Mit Live-Telemetrie, Hinderniskarte, Geschwindigkeitstest, Latenz, Ping-Erfolg, Leistungsaufnahme, Satellitenverfolgung, Ereignis- und Ausfallprotokoll, Warnungen und Datennutzung pro Gerät.",
     mac: "Für Mac herunterladen",
     windows: "Für Windows herunterladen",
-    browser: "Für den Browser herunterladen",
     note: "Kostenlos und Open Source · Kein Konto · Nichts verlässt Ihren Rechner · Nicht mit SpaceX verbunden",
     dashboardAlt:
       "Das Dishylink-Dashboard: Kacheln für Download, Upload, Latenz, Leistungsaufnahme, Ping-Erfolg und verdeckten Himmel über Live-Diagrammen für Durchsatz, Latenz und Leistung, daneben die 3D-Hinderniskuppel und ein Ereignis- und Ausfallprotokoll.",
@@ -225,7 +224,7 @@ export const de: Dictionary = {
       label: "Systembenachrichtigungen & Live-Durchsatz",
       title: "Live-Durchsatz und Benachrichtigungen, auch bei geschlossener App",
       body: [
-        "Schalten Sie den Live-Durchsatz ein, und die aktuelle Download- und Upload-Rate erscheint in der macOS-Menüleiste oder unter Windows in einem schwebenden Widget, das Sie überall platzieren können. Schalten Sie Benachrichtigungen ein, und Warnungen kommen von macOS, Windows oder Ihrem Browser, wenn die App geschlossen ist – eine, wenn etwas ausfällt, und eine weitere, wenn es wieder läuft.",
+        "Schalten Sie den Live-Durchsatz ein, und die aktuelle Download- und Upload-Rate erscheint in der macOS-Menüleiste oder unter Windows in einem schwebenden Widget, das Sie überall platzieren können. Schalten Sie Benachrichtigungen ein, und Warnungen kommen von macOS oder Windows, wenn die App geschlossen ist – eine, wenn etwas ausfällt, und eine weitere, wenn es wieder läuft.",
       ],
       bullets: [],
       alts: [
@@ -281,7 +280,6 @@ export const de: Dictionary = {
   download: {
     platform: "Plattform",
     architecture: "CPU-Architektur",
-    browser: "Browser",
     version: "Version:",
     file: "Datei:",
     size: "Größe:",
@@ -289,16 +287,13 @@ export const de: Dictionary = {
     soon: "Demnächst",
     all: "Alle Downloads",
     universal: "Universal",
-    store: "Store",
     platforms: {
       macos: "macOS",
       windows: "Windows",
-      web: "Browser",
     },
     requirements: {
       macos: "macOS 12 oder neuer",
       windows: "Windows 10 oder neuer",
-      web: "Chrome 144+, Edge, Firefox",
     },
   },
 
@@ -366,7 +361,7 @@ export const de: Dictionary = {
       },
       {
         q: "Auf welchen Plattformen läuft Dishylink?",
-        a: "Als native Desktop-App für macOS und Windows und als Browsererweiterung für Chrome, Edge und Firefox. Die Desktop-App ist diejenige, die rund um die Uhr aufzeichnet.",
+        a: "Als native Desktop-App für macOS und Windows, die rund um die Uhr aufzeichnet. Sie können das Dashboard auch mit Docker selbst hosten und im Browser öffnen.",
       },
       {
         q: "Was kostet Dishylink?",
@@ -395,7 +390,6 @@ export const de: Dictionary = {
     topicNames: {
       Windows: "Windows",
       macOS: "macOS",
-      Browser: "Browser",
       Docker: "Docker",
       Satellites: "Satelliten",
       News: "News",
@@ -411,7 +405,7 @@ export const de: Dictionary = {
     readArticle: "Artikel lesen",
     imageCredit: "Bildnachweis: {credit}",
     onThisPage: "Auf dieser Seite",
-    pitch: "Die kostenlose Open-Source-App für Starlink auf Mac, Windows und im Browser.",
+    pitch: "Die kostenlose Open-Source-App für Starlink auf Mac und Windows.",
     download: "Herunterladen",
     keepReading: "Weiterlesen",
     allArticles: "Alle Artikel",

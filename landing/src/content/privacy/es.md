@@ -22,19 +22,12 @@ Starlink y guarda la sesión resultante únicamente en tu dispositivo:
 - En la aplicación de escritorio, la sesión se guarda en el directorio de datos
   locales de la aplicación, cifrada con el llavero de tu sistema operativo
   cuando está disponible.
-- En la extensión del navegador, la sesión se guarda en el área de
-  almacenamiento propia de la extensión, dentro de tu perfil del navegador.
-  Ningún sitio web ni ninguna otra extensión puede leerla. No está cifrada en
-  reposo, así que cualquier cosa con acceso a tu perfil del navegador en el
-  disco podría leerla.
 - La sesión se usa exclusivamente para leer tus propios datos de plan,
   facturación y uso directamente desde `starlink.com` en tu nombre, y para
   pausar y reanudar dispositivos de tu propia red cuando lo requiera una regla
   de red que hayas configurado.
 - Nunca se envía a nosotros ni a ningún tercero; no tenemos ningún servidor que
-  pudiera recibirla. Desconectar la cuenta borra la sesión guardada. En la
-  extensión, desconectar borra solo la copia de Dishylink; tu propia sesión de
-  starlink.com en el navegador sigue iniciada.
+  pudiera recibirla. Desconectar la cuenta borra la sesión guardada.
 
 Esta función es totalmente opcional. Si nunca inicias sesión, no se crea ni se
 guarda ninguna sesión de cuenta de Starlink.

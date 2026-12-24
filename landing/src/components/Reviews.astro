@@ -9,7 +9,7 @@ import {
   reviewLinks,
   SOURCES,
 } from "../data/reviews";
-import { fill, HTML_LANG, slots, useLocale } from "../i18n";
+import { fill, HTML_LANG, localizePath, slots, useLocale } from "../i18n";
 
 const { locale, t } = useLocale(Astro);
 
@@ -294,7 +294,7 @@ const storeList = new Intl.ListFormat(HTML_LANG[locale], { type: "disjunction" }
               ? part
               : storeList.map((item) =>
                   typeof item === "string" ? item : (
-                    <a href={item.href} target="_blank" rel="noopener noreferrer" class="font-semibold text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-ink">{item.label}</a>
+                    <a href={localizePath(locale, item.href)} class="font-semibold text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-ink">{item.label}</a>
                   ),
                 ),
           )

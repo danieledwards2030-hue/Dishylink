@@ -17,7 +17,6 @@ export type Post = CollectionEntry<"blog">;
 const TOPIC_COLOURS: Record<string, string> = {
   Windows: "#4c8dff",
   macOS: "#c084fc",
-  Browser: "#2dd4bf",
   Docker: "#38bdf8",
   Satellites: "#f59e42",
   News: "#fb7185",
@@ -33,7 +32,7 @@ export const topicsOf = (posts: Post[]) => {
   return [...known, ...others];
 };
 
-/** "es/starlink-web-app" is Spanish; an id with no folder is English. */
+/** "es/starlink-monitoring-docker" is Spanish; an id with no folder is English. */
 export const postLocale = (post: Post): Locale => {
   const folder = post.id.split("/")[0];
   return post.id.includes("/") && isLocale(folder) ? folder : DEFAULT_LOCALE;

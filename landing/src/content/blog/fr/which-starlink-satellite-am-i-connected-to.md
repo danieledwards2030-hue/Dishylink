@@ -5,7 +5,7 @@ publishDate: 2026-11-10T04:00:00Z
 cover: ../../../assets/blog/which-starlink-satellite-am-i-connected-to.jpg
 coverAlt: "La vue satellite en direct de Dishylink, avec un faisceau vers le satellite en service probable, à côté des mots « Which Starlink satellite? »."
 tags: [Satellites]
-sourceHash: "bd55b84a5f45"
+sourceHash: "92f643a00b53"
 ---
 
 Vous pouvez trouver le satellite Starlink auquel votre antenne est connectée avec Dishylink. Sa vue satellite en direct montre en 3D le ciel au-dessus de votre antenne et signale, avec son nom, le satellite que votre antenne utilise le plus probablement.
@@ -43,7 +43,7 @@ Tout outil qui nomme votre satellite le calcule à partir de trois éléments :
 
 ## 1. La vue satellite en direct de Dishylink (recommandé)
 
-[Dishylink](/fr/) est une application Starlink gratuite et open source pour Mac, Windows et les navigateurs. Sa vue satellite montre les satellites au-dessus de votre antenne et identifie celui qui vous dessert le plus probablement.
+[Dishylink](/fr/) est une application Starlink gratuite et open source pour Mac et Windows. Sa vue satellite montre les satellites au-dessus de votre antenne et identifie celui qui vous dessert le plus probablement.
 
 ![La vue satellite en direct de Dishylink : des satellites traversent le ciel au-dessus d'un dôme d'obstructions en 3D, avec un faisceau vers le satellite en service probable.](../../../assets/shots/satellite.png)
 

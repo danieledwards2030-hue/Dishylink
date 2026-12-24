@@ -42,7 +42,7 @@ Any tool that names your satellite calculates it from three things: your locatio
 
 ## 1. Dishylink live satellite view (recommended)
 
-[Dishylink](/) is a free, open-source Starlink app for Mac, Windows and browsers. Its satellite view shows the satellites above your dish and identifies the one most likely serving you.
+[Dishylink](/) is a free, open-source Starlink app for Mac and Windows. Its satellite view shows the satellites above your dish and identifies the one most likely serving you.
 
 ![Dishylink's live satellite view: satellites crossing the sky above a 3D obstruction dome, with a beam to the likely serving satellite.](../../assets/shots/satellite.png)
 

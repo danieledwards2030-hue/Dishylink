@@ -23,20 +23,13 @@ Starlink et conserve la session qui en résulte uniquement sur votre appareil :
 - Sur ordinateur, la session est stockée dans le répertoire de données local
   de l'application, chiffrée avec le trousseau de votre système d'exploitation
   lorsqu'il est disponible.
-- Dans l'extension de navigateur, la session est stockée dans l'espace de
-  stockage propre à l'extension, à l'intérieur de votre profil de navigateur.
-  Aucun site web ni aucune autre extension ne peut la lire. Elle n'est pas
-  chiffrée au repos : tout ce qui a accès à votre profil de navigateur sur le
-  disque pourrait donc la lire.
 - La session sert uniquement à lire vos propres données de forfait, de
   facturation et d'utilisation directement depuis `starlink.com` en votre nom,
   et à mettre en pause et reprendre des appareils de votre propre réseau
   lorsqu'une règle réseau que vous avez configurée l'exige.
 - Elle n'est jamais envoyée ni à nous ni à aucun tiers — nous n'avons aucun
   serveur qui pourrait la recevoir. Déconnecter le compte efface la session
-  stockée. Dans l'extension, la déconnexion n'efface que la copie de
-  Dishylink — votre propre connexion à starlink.com dans le navigateur reste
-  active.
+  stockée.
 
 Cette fonction est entièrement facultative. Si vous ne vous connectez jamais,
 aucune session de compte Starlink n'est créée ni stockée.

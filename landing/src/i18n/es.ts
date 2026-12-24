@@ -2,7 +2,7 @@ import type { Dictionary } from "./en";
 
 export const es: Dictionary = {
   meta: {
-    homeTitle: "Dishylink — Aplicación para monitorear Starlink en Mac, Windows y navegador",
+    homeTitle: "Dishylink — Aplicación para monitorear Starlink en Mac y Windows",
     homeDescription:
       "Monitorea en tiempo real la velocidad, la latencia, el consumo y las obstrucciones de tu Starlink, y descubre exactamente qué pasó durante un corte. Gratis y de código abierto.",
     shareAlt:
@@ -75,7 +75,6 @@ export const es: Dictionary = {
       "Monitorea el rendimiento y el estado de tu Starlink. Incluye telemetría en vivo, mapa de obstrucciones, prueba de velocidad, latencia, pings correctos, consumo, seguimiento de satélites, registro de eventos y cortes, alertas y uso de datos por dispositivo.",
     mac: "Descargar para Mac",
     windows: "Descargar para Windows",
-    browser: "Descargar para navegador",
     note: "Gratis y de código abierto · Sin cuenta · Nada sale de tu equipo · Sin afiliación con SpaceX",
     dashboardAlt:
       "El panel de Dishylink: indicadores de descarga, subida, latencia, consumo, pings correctos y cielo obstruido encima de los gráficos en vivo de velocidad, latencia y consumo, junto a la cúpula 3D de obstrucciones y un registro de eventos y cortes.",
@@ -225,7 +224,7 @@ export const es: Dictionary = {
       label: "Notificaciones del sistema y velocidad en vivo",
       title: "Velocidad en vivo y notificaciones que funcionan con la aplicación cerrada",
       body: [
-        "Activa la velocidad en vivo y verás la velocidad de descarga y de subida en la barra de menús de macOS, o en un widget flotante que puedes colocar donde quieras en Windows. Activa las notificaciones y las alertas te llegarán de macOS, Windows o tu navegador con la aplicación cerrada: una cuando algo falla y otra cuando se resuelve.",
+        "Activa la velocidad en vivo y verás la velocidad de descarga y de subida en la barra de menús de macOS, o en un widget flotante que puedes colocar donde quieras en Windows. Activa las notificaciones y las alertas te llegarán de macOS o Windows con la aplicación cerrada: una cuando algo falla y otra cuando se resuelve.",
       ],
       bullets: [],
       alts: [
@@ -281,7 +280,6 @@ export const es: Dictionary = {
   download: {
     platform: "Plataforma",
     architecture: "Arquitectura de CPU",
-    browser: "Navegador",
     version: "Versión:",
     file: "Archivo:",
     size: "Tamaño:",
@@ -289,16 +287,13 @@ export const es: Dictionary = {
     soon: "Próximamente",
     all: "Todas las descargas",
     universal: "Universal",
-    store: "Tienda",
     platforms: {
       macos: "macOS",
       windows: "Windows",
-      web: "Navegador",
     },
     requirements: {
       macos: "macOS 12 o posterior",
       windows: "Windows 10 o posterior",
-      web: "Chrome 144+, Edge, Firefox",
     },
   },
 
@@ -365,7 +360,7 @@ export const es: Dictionary = {
       },
       {
         q: "¿En qué plataformas funciona Dishylink?",
-        a: "Una aplicación de escritorio nativa para macOS y Windows, y una extensión de navegador para Chrome, Edge y Firefox. La aplicación de escritorio es la que registra día y noche.",
+        a: "Una aplicación de escritorio nativa para macOS y Windows, que registra día y noche. También puedes alojar el panel tú mismo con Docker y abrirlo en un navegador.",
       },
       {
         q: "¿Cuánto cuesta Dishylink?",
@@ -394,7 +389,6 @@ export const es: Dictionary = {
     topicNames: {
       Windows: "Windows",
       macOS: "macOS",
-      Browser: "Navegador",
       Docker: "Docker",
       Satellites: "Satélites",
       News: "Noticias",
@@ -410,8 +404,7 @@ export const es: Dictionary = {
     readArticle: "Leer artículo",
     imageCredit: "Imagen: {credit}",
     onThisPage: "En esta página",
-    pitch:
-      "La aplicación de Starlink gratuita y de código abierto para Mac, Windows y navegadores.",
+    pitch: "La aplicación de Starlink gratuita y de código abierto para Mac y Windows.",
     download: "Descargar",
     keepReading: "Sigue leyendo",
     allArticles: "Todos los artículos",
