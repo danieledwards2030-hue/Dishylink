@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 
-// Injected by vite.config.ts / wxt.config.ts's `define`, from package.json's
+// Injected by vite.config.ts's `define`, from package.json's
 // "version" — the one field a release actually keys off.
 declare const __APP_VERSION__: string;
 
@@ -14,7 +14,7 @@ interface DishAddress {
   dishDefault: string;
 }
 
-// Exposed by the Electron preload bridge; absent in the browser and extension.
+// Exposed by the Electron preload bridge; absent in the browser.
 interface Window {
   dishlink?: {
     versions: { electron: string; chrome: string };

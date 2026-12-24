@@ -1,8 +1,7 @@
 // Rolling energy/traffic totals over per-minute buckets, grouped into bars.
 //
 // Pure over the buckets it is handed: the caller fetches the minutes for the
-// range (the historian from its ndjson store plus the in-progress minute; the
-// extension from IndexedDB) and this folds them into per-bar and whole-range
+// range (the historian from its ndjson store plus the in-progress minute) and this folds them into per-bar and whole-range
 // totals. One summary serves both /api/energy (kWh) and /api/usage (GB) — energy
 // and traffic ride the same buckets.
 

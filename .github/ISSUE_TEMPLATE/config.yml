@@ -8,4 +8,4 @@ contact_links:
     about: Setup questions, guides and "is this normal?" before filing a bug.
   - name: Read the docs first
     url: https://github.com/DaveyHert/Dishylink#readme
-    about: Setup, Docker, extension and developer notes live in the README.
+    about: Setup, Docker and developer notes live in the README.

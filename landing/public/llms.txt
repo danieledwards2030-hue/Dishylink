@@ -1,6 +1,6 @@
 # Dishylink
 
-> A free, open-source desktop app and browser extension that monitors the performance and health of your Starlink. It reads your dish and router directly over your local network, so it keeps working during an outage — which is exactly when you want to see what happened.
+> A free, open-source desktop app that monitors the performance and health of your Starlink. It reads your dish and router directly over your local network, so it keeps working during an outage — which is exactly when you want to see what happened.
 
 No account and no internet connection are required. There is no backend, no analytics and no telemetry collection: everything Dishylink records is written to the user's own machine and stays there. Connecting a Starlink account is optional, opt-in and read-only, and only adds plan and billing figures.
 
@@ -25,11 +25,11 @@ Dishylink is an unofficial, independent project with no affiliation to SpaceX or
 
 - [Download](https://dishylink.com/#get): all builds, matched to the newest published release.
 - Desktop app for macOS 12+ and Windows 10+. It lives in the tray or menu bar and keeps recording after its window is closed, so collection covers outages that happen while nobody is looking.
-- Browser extension for [Chrome](https://chromewebstore.google.com/detail/dishylink/pljgamnkfokhbchiiommnblkjffffnna), which requires Chrome 144 or later, and [Firefox](https://addons.mozilla.org/addon/dishylink/).
+- Self-hosted dashboard: run from Docker and open it in a browser.
 
 ## Documentation
 
-- [README](https://github.com/DaveyHert/dishylink/blob/master/README.md): full feature list, how the three builds are run, and how the app talks to the dish and router.
+- [README](https://github.com/DaveyHert/dishylink/blob/master/README.md): full feature list, how to run it, and how the app talks to the dish and router.
 - [Local API notes](https://github.com/DaveyHert/dishylink/blob/master/LOCAL-API.md): measured behaviour of the dish's and router's undocumented local gRPC API — sample clocks, poll costs, fields that exist but are never populated, and hardware-safety findings.
 - [History recorder](https://github.com/DaveyHert/dishylink/blob/master/collector/README.md): how the always-on recording service runs and its on-disk format.
 - [Contributing](https://github.com/DaveyHert/dishylink/blob/master/CONTRIBUTING.md)

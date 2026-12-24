@@ -37,7 +37,6 @@ const { version, platforms } = await downloadPlatforms(
 const downloadLinks = [
   { icon: "apple", label: t.hero.mac, platform: "macos", variant: "primary" },
   { icon: "windows", label: t.hero.windows, platform: "windows", variant: "tinted" },
-  { icon: "browsers", label: t.hero.browser, platform: "web", variant: "secondary" },
 ] as const;
 
 const heroLines = [t.hero.line1, t.hero.line2].map(emphasis);

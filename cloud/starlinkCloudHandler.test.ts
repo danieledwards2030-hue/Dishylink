@@ -1,7 +1,5 @@
-// The session-healing path is the one the extension leans on hardest: its cookie
-// rides a declarativeNetRequest rule that lands a beat after it is set, so the
-// first auth/user after connect or a worker wake can go out before the cookie is
-// attached and come back 401. That must self-heal into a loaded account, not a
+// The session-healing path: the first auth/user after connect can come back 401
+// before the session has settled. That must self-heal into a loaded account, not a
 // hard "not connected".
 
 import { describe, expect, it, vi } from "vitest";
@@ -1145,7 +1143,7 @@ describe("createCloudHandler token refresh keeps every cookie Starlink sets", ()
     expect(stored).toContain("new-piece-2");
   });
 
-  it("saves nothing when a refresh sets no cookies, as in the extension", async () => {
+  it("saves nothing when a refresh sets no cookies", async () => {
     const saved: string[] = [];
     const handler = createCloudHandler({
       fetch: backend().doFetch,

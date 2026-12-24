@@ -1,15 +1,13 @@
 // Which host asks the user to name their own device on the router's roster.
 //
-// A Chrome extension cannot read its machine's LAN address or MAC:
-// chrome.system.network is packaged-app-only, and WebRTC offers only mDNS-masked
-// candidates that match no client. Hosts that resolve the viewer themselves (see
+// The web dashboard's server sees a proxy hop rather than the browser's own
+// address, so there the user names the device. Hosts that resolve the viewer themselves (see
 // lib/selfIdentity) bind nothing here, and the setting does not render for them.
 
 export interface SelfDeviceBinding {
   read: () => Promise<number | null>;
   /** Null clears the choice, which withdraws the pause control from every row. */
   write: (clientId: number | null) => Promise<void>;
-  namingCorrectsUsage?: boolean;
 }
 
 let binding: SelfDeviceBinding | null = null;

@@ -2,7 +2,7 @@
 // session cookie, refreshes the short-lived Access.V1 token, and serves the
 // /cloud/* routes the UI reads. The transport (fetch) and the cookie store are
 // injected, so each host binds its own: the dev server a file + Node fetch, the
-// Electron main process the OS keychain + net.fetch, the extension chrome.cookies.
+// Electron main process the OS keychain + net.fetch.
 //
 // This is separate from the historian on purpose: cloud data needs only the
 // internet and a cookie, and must not depend on the dish poller's health.
@@ -73,10 +73,8 @@ export interface CloudHandlerOptions {
   readCookie?: () => string | null;
   writeCookie?: (cookie: string) => void;
   clearCookie?: () => void;
-  /** How long to let a just-installed session settle before the one retry. On the
-   *  extension the cookie rides a declarativeNetRequest rule, and a rule set
-   *  microseconds earlier is not reliably applied to the very next worker fetch;
-   *  the pause gives it a beat to take. Injected so tests retry without waiting. */
+  /** How long to let a just-installed session settle before the one retry.
+   *  Injected so tests retry without waiting. */
   retryDelayMs?: number;
   /** Maximum time for each remote router mutation attempt. */
   deviceCallTimeoutMs?: number;
@@ -129,8 +127,8 @@ export interface CloudHandlerOptions {
  *  a session missing it is definitely not usable. */
 const SSO_COOKIE_RE = /Starlink\.Com\.Sso=/;
 
-/** Every Set-Cookie on a response. A browser's fetch hides them (the extension
- *  leans on the browser's own jar instead), so there this is always empty. */
+/** Every Set-Cookie on a response. A browser's fetch hides them, so there this
+ *  is always empty. */
 function setCookiesOf(response: Response): string[] {
   const headers = response.headers as Headers & { getSetCookie?: () => string[] };
   if (typeof headers.getSetCookie === "function") return headers.getSetCookie();
@@ -354,13 +352,11 @@ export function createCloudHandler(options: CloudHandlerOptions = {}) {
 
   /** Run a sequence of cloud calls with a valid token, healing one transient
    *  session miss. A SessionExpiredError is raised both when the short-lived token
-   *  ages out mid-flight and when the session cookie has not yet reached this
-   *  fetch — the extension delivers it via a rule that lands a beat after it is
-   *  set, so a just-connected account or a just-woken worker misses the first
-   *  auth/user. The recovery is the same for both: pause, force one fresh refresh,
+   *  ages out mid-flight and when a just-connected session has not settled by the
+   *  first auth/user. The recovery is the same for both: pause, force one fresh refresh,
    *  and try once more. A genuinely dead session throws again on that retry and
    *  surfaces as not-connected. The initial refresh is inside the retry because
-   *  that first auth/user is exactly where the late cookie bites. */
+   *  that first auth/user is exactly where an unsettled session bites. */
   async function withFreshCookie<T>(
     run: (cookie: string) => Promise<T>,
     abortSignal?: AbortSignal,
@@ -419,9 +415,7 @@ export function createCloudHandler(options: CloudHandlerOptions = {}) {
    *  session settles should heal rather than leave Name/Email blank until a manual
    *  reload. A session miss retries once behind a forced token refresh, the same
    *  recovery withFreshCookie gives the calls that aren't wrapped here; only a
-   *  genuine failure degrades to null. Hosts that rotate their token out of band
-   *  (the extension re-reads the cookie jar the auth call repopulates) finish this
-   *  heal on their own follow-up read. */
+   *  genuine failure degrades to null. */
   async function resilientIdentity(cookie: string): Promise<unknown | null> {
     try {
       return await fetchIdentity(cookie);

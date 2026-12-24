@@ -88,7 +88,6 @@ describe("routerAddressesFrom", () => {
   });
 
   it("is empty when the host knows none of its own addresses", () => {
-    // The browser extension's case: no way to read its own IPv6.
     expect(routerAddressesFrom([])).toEqual([]);
   });
 });

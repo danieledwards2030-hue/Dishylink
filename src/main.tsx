@@ -15,13 +15,13 @@ import { setLocaleHost } from "./lib/locale.ts";
 
 // The Electron preload exposes window.dishlink. Marking the root lets the desktop
 // build reserve space for the macOS traffic lights and make its top bar draggable,
-// without affecting the browser or extension.
+// without affecting the browser.
 const desktop = window.dishlink;
 if (desktop) {
   document.documentElement.dataset.host = "electron";
   // The desktop app's session lives in the main process, so its cloud calls and
   // its sign-in both go over the preload bridge — not to whatever origin served
-  // this page. The extension binds its own pair here in the same way.
+  // this page.
   setCloudHost({
     // An AbortSignal cannot cross the bridge; main answers a single request and
     // the caller drops a reply it no longer wants.

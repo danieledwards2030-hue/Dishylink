@@ -3,9 +3,8 @@
 // The renderer asks for a path and never for a host. A page whose own origin
 // already serves /api/* (the Vite dev server proxying the historian, or the
 // packaged desktop app over app://) needs no binding: the default is a plain
-// fetch. A renderer with no server behind its origin — the browser extension,
-// whose history lives in IndexedDB behind the service worker — registers its own
-// transport instead of adding a branch at every call site.
+// fetch. A renderer with no server behind its origin — a component test, today —
+// registers its own transport instead of adding a branch at every call site.
 //
 // The transport is fetch-shaped: (path, init) => Response. Keeping the fetch
 // contract means a call site swaps `fetch(` for `apiRequest(` and nothing else —

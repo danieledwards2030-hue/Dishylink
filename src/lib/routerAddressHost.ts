@@ -1,8 +1,7 @@
 // Which host owns the address the app dials the router at.
 //
 // Every host reaches the router its own way — the desktop app through its main
-// process, the extension through its service worker and an optional host
-// permission — and some cannot offer the choice at all. A web page has no way to
+// process, the web dashboard through its server — and some cannot offer the choice at all. A web page has no way to
 // reach an arbitrary LAN address whatever it is told, so it binds nothing and the
 // settings rows do not render.
 //

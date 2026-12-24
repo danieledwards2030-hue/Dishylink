@@ -5,7 +5,7 @@ publishDate: 2026-11-10T04:00:00Z
 cover: ../../../assets/blog/which-starlink-satellite-am-i-connected-to.jpg
 coverAlt: "Dishylinks Live-Satellitenansicht mit einem Strahl zum wahrscheinlich versorgenden Satelliten, neben dem Schriftzug „Which Starlink satellite?“."
 tags: [Satellites]
-sourceHash: "bd55b84a5f45"
+sourceHash: "92f643a00b53"
 ---
 
 Mit Dishylink finden Sie heraus, mit welchem Starlink-Satelliten Ihre Antenne verbunden ist. Die Live-Satellitenansicht zeigt den Himmel über Ihrer Antenne in 3D und markiert den Satelliten, den Ihre Antenne am wahrscheinlichsten nutzt, mit seinem Namen.
@@ -43,7 +43,7 @@ Jedes Tool, das Ihren Satelliten benennt, berechnet ihn aus drei Dingen: Ihrem S
 
 ## 1. Dishylinks Live-Satellitenansicht (empfohlen)
 
-[Dishylink](/de/) ist eine kostenlose Open-Source-App für Starlink auf Mac, Windows und im Browser. Ihre Satellitenansicht zeigt die Satelliten über Ihrer Antenne und ermittelt den, der Sie am wahrscheinlichsten versorgt.
+[Dishylink](/de/) ist eine kostenlose Open-Source-App für Starlink auf Mac und Windows. Ihre Satellitenansicht zeigt die Satelliten über Ihrer Antenne und ermittelt den, der Sie am wahrscheinlichsten versorgt.
 
 ![Dishylinks Live-Satellitenansicht: Satelliten ziehen über eine 3D-Hinderniskuppel, mit einem Strahl zum wahrscheinlich versorgenden Satelliten.](../../../assets/shots/satellite.png)
 

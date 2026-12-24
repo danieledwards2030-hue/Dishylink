@@ -29,8 +29,7 @@ import {
   type LatencyMonthBucket,
 } from "../core/latencyBuckets.ts";
 
-// The fold primitives and bucket shapes are shared with the extension, so they
-// live in core; re-exported here because this store and the historian have
+// The fold primitives and bucket shapes live in core, free of IO; re-exported here because this store and the historian have
 // always reached for them by this name.
 export {
   foldLatencyMinutesToMonths,

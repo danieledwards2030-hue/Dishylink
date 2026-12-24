@@ -14,7 +14,7 @@
 //
 // The wording itself is a catalog key, resolved with the host's own t() at the
 // moment it reaches a person, so the same alert reads in the user's language on
-// the desktop, in the extension and in a tab alike.
+// the desktop and in a tab alike.
 
 import type { TranslationKey } from "./i18n/resources";
 

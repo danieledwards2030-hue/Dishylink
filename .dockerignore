@@ -7,8 +7,6 @@ release
 collector/data
 .starlink-cookie
 .claude
-.output
-.wxt
 **/.astro
 **/__screenshots__
 .vitest-attachments

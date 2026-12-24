@@ -2,7 +2,7 @@ import type { Dictionary } from "./en";
 
 export const pt: Dictionary = {
   meta: {
-    homeTitle: "Dishylink — Aplicativo para monitorar a Starlink no Mac, Windows e navegador",
+    homeTitle: "Dishylink — Aplicativo para monitorar a Starlink no Mac e Windows",
     homeDescription:
       "Monitore em tempo real a velocidade, a latência, o consumo de energia e as obstruções da sua Starlink, e veja exatamente o que aconteceu durante uma interrupção. Gratuito e de código aberto.",
     shareAlt:
@@ -74,7 +74,6 @@ export const pt: Dictionary = {
       "Monitore o desempenho e a saúde da sua Starlink. Inclui telemetria ao vivo, mapa de obstruções, teste de velocidade, latência, pings bem-sucedidos, consumo de energia, rastreamento de satélites, registro de eventos e interrupções, alertas e uso de dados por dispositivo.",
     mac: "Baixar para Mac",
     windows: "Baixar para Windows",
-    browser: "Baixar para navegador",
     note: "Gratuito e de código aberto · Sem conta · Nada sai da sua máquina · Sem afiliação com a SpaceX",
     dashboardAlt:
       "O painel do Dishylink: blocos de download, upload, latência, consumo de energia, pings bem-sucedidos e céu obstruído acima dos gráficos ao vivo de taxa de transferência, latência e energia, com o domo 3D de obstruções e um registro de eventos e interrupções ao lado.",
@@ -223,7 +222,7 @@ export const pt: Dictionary = {
       label: "Notificações do sistema e taxa ao vivo",
       title: "Taxa de transferência ao vivo e notificações que funcionam com o app fechado",
       body: [
-        "Ative a taxa ao vivo e as velocidades de download e upload ficam na barra de menus do macOS, ou em um widget flutuante que você pode deixar em qualquer lugar no Windows. Ative as notificações e os alertas chegam pelo macOS, pelo Windows ou pelo seu navegador quando o app está fechado — um quando algo dá errado, outro quando o problema é resolvido.",
+        "Ative a taxa ao vivo e as velocidades de download e upload ficam na barra de menus do macOS, ou em um widget flutuante que você pode deixar em qualquer lugar no Windows. Ative as notificações e os alertas chegam pelo macOS ou pelo Windows quando o app está fechado — um quando algo dá errado, outro quando o problema é resolvido.",
       ],
       bullets: [],
       alts: [
@@ -280,7 +279,6 @@ export const pt: Dictionary = {
   download: {
     platform: "Plataforma",
     architecture: "Arquitetura da CPU",
-    browser: "Navegador",
     version: "Versão:",
     file: "Arquivo:",
     size: "Tamanho:",
@@ -288,16 +286,13 @@ export const pt: Dictionary = {
     soon: "Em breve",
     all: "Todos os downloads",
     universal: "Universal",
-    store: "Loja",
     platforms: {
       macos: "macOS",
       windows: "Windows",
-      web: "Navegador",
     },
     requirements: {
       macos: "macOS 12 ou posterior",
       windows: "Windows 10 ou posterior",
-      web: "Chrome 144+, Edge, Firefox",
     },
   },
 
@@ -366,7 +361,7 @@ export const pt: Dictionary = {
       },
       {
         q: "Em quais plataformas o Dishylink funciona?",
-        a: "Um aplicativo de desktop nativo para macOS e Windows e uma extensão para Chrome, Edge e Firefox. O aplicativo de desktop é o que grava 24 horas por dia.",
+        a: "Um aplicativo de desktop nativo para macOS e Windows, que grava 24 horas por dia. Você também pode hospedar o painel por conta própria com o Docker e abri-lo no navegador.",
       },
       {
         q: "Quanto custa o Dishylink?",
@@ -395,7 +390,6 @@ export const pt: Dictionary = {
     topicNames: {
       Windows: "Windows",
       macOS: "macOS",
-      Browser: "Navegador",
       Docker: "Docker",
       Satellites: "Satélites",
       News: "Notícias",
@@ -411,8 +405,7 @@ export const pt: Dictionary = {
     readArticle: "Ler artigo",
     imageCredit: "Crédito da imagem: {credit}",
     onThisPage: "Nesta página",
-    pitch:
-      "O aplicativo gratuito e de código aberto para Starlink no Mac, no Windows e no navegador.",
+    pitch: "O aplicativo gratuito e de código aberto para Starlink no Mac e no Windows.",
     download: "Baixar",
     keepReading: "Continue lendo",
     allArticles: "Todos os artigos",

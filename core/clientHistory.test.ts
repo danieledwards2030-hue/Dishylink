@@ -79,7 +79,7 @@ describe("foldMinuteCollisions", () => {
     expect(out[0].downMbps).toBe(6); // (3 + 6 + 9) / 3, not a running pairwise mean
   });
 
-  it("folds rows that carry no peak (the extension shape) without inventing one", () => {
+  it("folds rows that carry no peak without inventing one", () => {
     type NoPeak = {
       key: string;
       macAddress: string;

@@ -48,9 +48,6 @@ body:
         - macOS (Apple silicon)
         - macOS (Intel)
         - Windows
-        - Chrome extension
-        - Edge extension
-        - Firefox extension
         - Docker (web dashboard)
         - Built from source
     validations:

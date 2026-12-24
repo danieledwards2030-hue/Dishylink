@@ -1,11 +1,10 @@
 // Lint rules for every tree in the repo: the browser app, the shared core, the
-// Electron host, the historian, the extension, the cloud handler, and the dev
+// Electron host, the historian, the cloud handler, and the dev
 // tooling. A tree with no block here is silently unlinted, so a new one needs a
 // `files` entry added below — matching the tsconfig it is checked by.
 //
 // Type-aware linting is deliberately off. `tsc -b` runs the app, host and
-// historian projects and `npm run typecheck:extension` the extension, and those
-// are the authority on types; turning on typescript-eslint's type-checked presets
+// historian projects, and those are the authority on types; turning on typescript-eslint's type-checked presets
 // would parse the whole program a second time for rules that largely restate what
 // strict TypeScript already refuses. What is left here is what the compiler cannot
 // see: unused code, React's hook rules, and the handful of correctness traps below.
@@ -23,8 +22,6 @@ export default tseslint.config(
       "dist",
       "dist-electron",
       "release",
-      ".output",
-      ".wxt",
       "node_modules",
       // Astro's generated types, written wherever astro is run from.
       "**/.astro",
@@ -47,8 +44,8 @@ export default tseslint.config(
   // applies to it.
   //
   // Node and browser globals together, because the shared trees are imported from
-  // both sides: core and the extension's libraries run in a page and in a service
-  // worker, the Electron host and the historian run in Node.
+  // both sides: core runs in a page, the Electron host and the historian run in
+  // Node.
   {
     files: ["**/*.{ts,tsx,mts,mjs,js}"],
     extends: [js.configs.recommended, ...tseslint.configs.recommended, prettier],

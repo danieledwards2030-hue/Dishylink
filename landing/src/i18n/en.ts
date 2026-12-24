@@ -6,7 +6,7 @@
 
 export const en = {
   meta: {
-    homeTitle: "Dishylink — Starlink monitoring app for Mac, Windows & browsers",
+    homeTitle: "Dishylink — Starlink monitoring app for Mac & Windows",
     homeDescription:
       "Monitor your Starlink's speed, latency, power draw and obstructions in real time, and see exactly what happened during an outage. Free and open source.",
     shareAlt:
@@ -77,7 +77,6 @@ export const en = {
       "Monitor the performance and health of your Starlink. Features live telemetry, obstruction map, speed test, latency, ping success, power draw, satellite tracking, events and outages log, alerts, and per-device data usage.",
     mac: "Download for Mac",
     windows: "Download for Windows",
-    browser: "Download for Browser",
     note: "Free and open source · No account · Nothing leaves your machine · Not affiliated with SpaceX",
     dashboardAlt:
       "The Dishylink dashboard: download, upload, latency, power draw, ping success and sky-obstruction tiles above live throughput, latency and power charts, with the 3D obstruction dome and an events and outages log alongside.",
@@ -227,7 +226,7 @@ export const en = {
       label: "OS Notifications & Live Throughput",
       title: "Live throughput and notifications that work with the app closed",
       body: [
-        "Turn live throughput on and the live download and upload rate sits in the macOS menu bar, or in a floating widget you can park anywhere on Windows. Turn notifications on and alerts come from macOS, Windows or your browser when app is closed — one when something breaks, another when it clears.",
+        "Turn live throughput on and the live download and upload rate sits in the macOS menu bar, or in a floating widget you can park anywhere on Windows. Turn notifications on and alerts come from macOS or Windows when the app is closed — one when something breaks, another when it clears.",
       ],
       bullets: [] as { term: string; detail: string }[],
       alts: [
@@ -283,7 +282,6 @@ export const en = {
   download: {
     platform: "Platform",
     architecture: "CPU architecture",
-    browser: "Browser",
     version: "Version:",
     file: "File:",
     size: "Size:",
@@ -291,16 +289,13 @@ export const en = {
     soon: "Coming soon",
     all: "All downloads",
     universal: "Universal",
-    store: "Store",
     platforms: {
       macos: "macOS",
       windows: "Windows",
-      web: "Browser",
     },
     requirements: {
       macos: "macOS 12 or later",
       windows: "Windows 10 or later",
-      web: "Chrome 144+, Edge, Firefox",
     },
   },
 
@@ -368,7 +363,7 @@ export const en = {
       },
       {
         q: "Which platforms does Dishylink run on?",
-        a: "A native desktop app for macOS and Windows, and a browser extension for Chrome, Edge and Firefox. The desktop app is the one that records around the clock.",
+        a: "A native desktop app for macOS and Windows, which records around the clock. You can also host the dashboard yourself with Docker and open it in a browser.",
       },
       {
         q: "How much does Dishylink cost?",
@@ -397,7 +392,6 @@ export const en = {
     topicNames: {
       Windows: "Windows",
       macOS: "macOS",
-      Browser: "Browser",
       Docker: "Docker",
       Satellites: "Satellites",
       News: "News",
@@ -413,7 +407,7 @@ export const en = {
     readArticle: "Read article",
     imageCredit: "Image Credit: {credit}",
     onThisPage: "On this page",
-    pitch: "The free, open-source Starlink app for Mac, Windows and browsers.",
+    pitch: "The free, open-source Starlink app for Mac and Windows.",
     download: "Download",
     keepReading: "Keep reading",
     allArticles: "All articles",

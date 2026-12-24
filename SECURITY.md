@@ -24,7 +24,6 @@ updating is the way to pick up a fix.
 In scope:
 
 - The desktop app (macOS and Windows builds)
-- The browser extension
 - The history recorder that runs in the background
 - How the app handles your Starlink account session, and anything it writes to
   local storage or to disk

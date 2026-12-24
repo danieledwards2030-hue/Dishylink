@@ -22,7 +22,7 @@ describe("viewerOnRouterSubnet", () => {
   });
 
   it("declines to guess without an IPv4 address", () => {
-    // The extension resolves nothing, and a v6-only viewer says nothing about
+    // An unresolved viewer has no address, and a v6-only one says nothing about
     // where it sits in a v4 subnet. Neither is evidence of being elsewhere.
     expect(viewerOnRouterSubnet([])).toBeNull();
     expect(viewerOnRouterSubnet()).toBeNull();

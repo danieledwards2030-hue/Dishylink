@@ -9,7 +9,6 @@
   "license": "MIT",
   "description": "An open-source desktop app to monitor the performance and health of your Starlink.",
   "scripts": {
-    "postinstall": "wxt prepare",
     "dev": "vite",
     "dev:electron": "ELECTRON=1 vite",
     "dev:electron:win": "cross-env ELECTRON=1 vite",
@@ -20,13 +19,6 @@
     "release:mac": "rm -rf dist dist-electron release && tsc -b && ELECTRON=1 vite build && node scripts/make-icon.mjs && electron-builder --mac --publish always",
     "release:win": "tsc -b && cross-env ELECTRON=1 vite build && electron-builder --win --publish always",
     "make:icon": "node scripts/make-icon.mjs",
-    "dev:extension": "wxt",
-    "build:extension": "wxt build",
-    "build:extension:firefox": "wxt build -b firefox",
-    "build:extension:edge": "wxt build -b edge",
-    "zip:extension": "wxt zip",
-    "zip:extension:firefox": "wxt zip -b firefox",
-    "zip:extension:edge": "wxt zip -b edge",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -35,7 +27,6 @@
     "docker:up": "docker compose up",
     "seed:desktop": "node scripts/seed-desktop.mjs",
     "typecheck": "tsc -b",
-    "typecheck:extension": "wxt prepare && tsc --noEmit -p extension/tsconfig.json",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -70,7 +61,6 @@
     "@vitejs/plugin-react": "^4.6.0",
     "@vitest/browser": "^4.1.10",
     "@vitest/browser-playwright": "^4.1.10",
-    "@wxt-dev/module-react": "^1.2.2",
     "cross-env": "^10.1.0",
     "electron": "^43.2.0",
     "electron-builder": "^26.15.6",
@@ -89,8 +79,6 @@
     "vite": "^7.0.0",
     "vite-plugin-electron": "^1.1.0",
     "vitest": "^4.1.10",
-    "vitest-browser-react": "^2.2.0",
-    "web-ext": "^10.5.0",
-    "wxt": "^0.21.1"
+    "vitest-browser-react": "^2.2.0"
   }
 }

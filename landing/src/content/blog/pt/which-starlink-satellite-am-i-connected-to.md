@@ -5,7 +5,7 @@ publishDate: 2026-11-10T04:00:00Z
 cover: ../../../assets/blog/which-starlink-satellite-am-i-connected-to.jpg
 coverAlt: 'A vista de satélites ao vivo do Dishylink, com um feixe até o provável satélite em serviço, ao lado das palavras "Which Starlink satellite?".'
 tags: [Satellites]
-sourceHash: "bd55b84a5f45"
+sourceHash: "92f643a00b53"
 ---
 
 Você pode descobrir a qual satélite Starlink sua antena está conectada com o Dishylink. A vista de satélites ao vivo dele mostra o céu acima da sua antena em 3D e marca, com o nome, o satélite que sua antena provavelmente está usando.
@@ -43,7 +43,7 @@ Qualquer ferramenta que diga o nome do seu satélite o calcula a partir de três
 
 ## 1. Vista de satélites ao vivo do Dishylink (recomendado)
 
-O [Dishylink](/pt/) é um aplicativo gratuito e de código aberto para Starlink, disponível para Mac, Windows e navegadores. A vista de satélites dele mostra os satélites acima da sua antena e identifica aquele que provavelmente está atendendo você.
+O [Dishylink](/pt/) é um aplicativo gratuito e de código aberto para Starlink, disponível para Mac e Windows. A vista de satélites dele mostra os satélites acima da sua antena e identifica aquele que provavelmente está atendendo você.
 
 ![A vista de satélites ao vivo do Dishylink: satélites cruzando o céu acima de um domo de obstruções em 3D, com um feixe até o provável satélite em serviço.](../../../assets/shots/satellite.png)
 

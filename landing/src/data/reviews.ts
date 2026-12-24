@@ -1,5 +1,4 @@
 import snapshot from "./reviews.json";
-import { STORES } from "../constants";
 import { DEFAULT_LOCALE, LOCALE_BY_ENGLISH_NAME, type Locale } from "../i18n/locales";
 
 // Each language's translation of every review, by id. Written by hand alongside a
@@ -79,14 +78,8 @@ export const SOURCES: Record<ReviewSource, { label: string; logo?: string }> = {
   site: { label: "dishylink.com", logo: "/favicon.svg" },
 };
 
-/** Where a visitor goes to leave one. Edge has no reviews route, so it lands on the listing. */
-const storePage = (id: string, path = "") => (STORES[id] ? `${STORES[id]}${path}` : null);
-
-export const reviewLinks = [
-  { label: "Chrome", href: storePage("chrome", "/reviews") },
-  { label: "Firefox", href: storePage("firefox", "reviews/") },
-  { label: "Edge", href: storePage("edge") },
-].filter((link): link is { label: string; href: string } => link.href !== null);
+/** Where a visitor goes to leave one. */
+export const reviewLinks = [{ label: "dishylink.com", href: "/review/" }];
 
 const storeRatings = Object.values(snapshot.ratings).filter((r) => r.count > 0);
 const storeCount = storeRatings.reduce((sum, r) => sum + r.count, 0);

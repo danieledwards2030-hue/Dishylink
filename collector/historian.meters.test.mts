@@ -233,10 +233,9 @@ describe("the recorder's group routes", () => {
     expect(episodes()).toHaveLength(before);
   });
 
-  it("words a one-member group's announcement as the extension does", async () => {
+  it("words a one-member group's announcement as the device's own", async () => {
     // A timer over one device is a group as far as the rules go, but there is
-    // nobody else to speak for. Worded as a plural here and a singular on the
-    // other recorder, one announcement reads back from history as two events.
+    // nobody else to speak for. A plural would name a group the user only sees as one device.
     const write = await call(
       "POST",
       `/api/clients/groups?name=${encodeURIComponent("My phone use")}&members=999&allocation=0&cycle=once&countdown=1800000`,
